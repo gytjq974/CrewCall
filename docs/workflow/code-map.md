@@ -7,7 +7,7 @@
 | 담당할 일 | 첫 파일 | 다음에 확인할 곳 |
 |---|---|---|
 | 새 작업 시작, 작업 범위와 승인 시점 판단 | [SKILL.md](../../skills/crewcall/SKILL.md)의 ‘작업 경로와 승인’ | 이 저장소를 수정할 때 적용되는 [AGENTS.md](../../AGENTS.md), 이전 작업의 [현재 상태](current.md). E-20·E-21은 단순 작업과 기존 담당자 재사용 판단을 다룬다. |
-| 기획의 실현 가능성 조사와 설계 | [기획·설계 지침](../../skills/crewcall/references/planning.md) | [코드 로드맵 작성 지침](../../skills/crewcall/references/code-map.md), [작업별 기획서와 설계서 저장 규칙](../../skills/crewcall/references/project-state.md) |
+| 기획·설계 담당자가 작성하고 메인이 확인·인계하는 방식 | [기획·설계 지침](../../skills/crewcall/references/planning.md) · [역할 인계](../../skills/crewcall/references/collaboration.md#역할-인계) | [코드 로드맵 작성 지침](../../skills/crewcall/references/code-map.md), [기획서와 설계서 저장 규칙](../../skills/crewcall/references/project-state.md#기획서와-설계서) |
 | 대상 프로젝트의 DB 구조를 기록하고 검증하는 방식 수정 | [데이터베이스 DDL 지침](../../skills/crewcall/references/database-schema.md) | [행동 평가 사례](../../evals/scenarios.md)의 E-12에서 실제 구조와 기록을 대조한다. |
 | 스킬 동작 수정과 역할 인계 | 공통 행동은 [SKILL.md](../../skills/crewcall/SKILL.md), 담당자 간 전달은 [협업 지침](../../skills/crewcall/references/collaboration.md) | 버그를 다루는 방식은 [결함 조사](../../skills/crewcall/references/debugging.md), 테스트 범위와 완료 판단은 [검증 지침](../../skills/crewcall/references/verification.md) |
 | 테스트와 독립 검토 | [행동 평가 사례](../../evals/scenarios.md)의 해당 요청과 판정 기준. E-22~E-25는 탐색 범위·DB 검증·검사 재사용·성능·인계 기록을 다룬다. | [개발 기록](../development.md)에 형식 검사 명령, 실제 행동 시험의 입력과 결과가 있다. 최초 프롬프트 변환의 정적 대조는 [0.9.1 검증 기록](../crewcall-0.9.1-verification.md)에 있다. |
@@ -17,11 +17,11 @@
 
 ## 요청이 처리되는 흐름
 
-사용자 요청 → 메인이 SKILL.md로 허용 범위와 진행 방법을 결정 → 해당 주제의 참조 문서를 읽음 → 대상 프로젝트에서 작업하고 확인 → 진행 상태와 결과를 기록한다. 예를 들어 설계 지침을 바꿀 때는 다음 세 지점을 따라간다.
+메인은 사용자 요청과 SKILL.md에서 허용 범위와 진행 방법을 확인한다. 기획·설계가 필요한 요청에서는 작성자의 산출물과 근거를 직접 대조한 뒤 승인된 다음 담당자를 호출해 지시한다. 설계 지침을 바꿀 때는 다음 세 지점을 따라간다.
 
 1. **입력**은 사용자가 확정한 요구와 현재 작업의 기획서다. 작업별 파일은 `docs/workflow/tasks/<작업명>/`에 둔다. [로드맵 도입 기획서](tasks/design-feasibility/plan.md)
-2. **판단**은 planning.md가 담당한다. 메인이 코드 로드맵에서 관련 위치를 찾고 원문을 확인한다. 다른 담당자의 조사가 필요하면 collaboration.md에 따라 질문과 확인할 파일을 보낸다.
-3. **결과**는 해당 작업의 설계서와 current.md에 남긴다. 검토·구현·테스트 담당자는 그 자료로 작업 대상을 찾는다. [로드맵 도입 설계서](tasks/design-feasibility/design.md)
+2. **판단**은 planning.md가 안내한다. 메인이 확인한 기획과 로드맵의 시작 위치를 설계 담당자에게 보내고, 담당자가 실제 코드와 테스트를 읽는다. 별도 기술 질문이 남으면 메인이 collaboration.md에 따라 그 조사만 맡긴다.
+3. **결과**는 설계 담당자가 설계서에 쓰고 메인이 확인한 경로와 다음 행동을 current.md에 연결한다. 검토·구현·테스트 담당자는 인계받은 자료로 작업 대상을 찾는다. [로드맵 도입 설계서](tasks/design-feasibility/design.md)
 
 ## 무엇을 확인했나?
 
